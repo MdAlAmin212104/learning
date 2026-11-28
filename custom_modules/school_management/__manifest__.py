@@ -49,6 +49,7 @@ Key Features:
         'views/school_teacher_views.xml',
         'views/school_classroom_views.xml',
         'views/school_student_views.xml',
+        'views/school_admission_views.xml',
         'views/school_menus.xml',
     ],
     'demo': [

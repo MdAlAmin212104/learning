@@ -11,6 +11,7 @@
                 <field name="student_code"/>
                 <field name="name"/>
                 <field name="classroom_id"/>
+                <field name="academic_year"/>
                 <field name="teacher_id"/>
                 <field name="gender"/>
                 <field name="age"/>
@@ -55,6 +56,17 @@
                     <field name="state" widget="statusbar" statusbar_visible="draft,enrolled,graduated"/>
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_admission"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-file-text-o"
+                                invisible="not admission_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Admission</span>
+                            </div>
+                        </button>
+                    </div>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <field name="active" invisible="1"/>
                     <field name="image_1920" widget="image" class="oe_avatar"/>
@@ -77,8 +89,10 @@
                         </group>
                         <group string="Academic Placement">
                             <field name="classroom_id"/>
+                            <field name="academic_year"/>
                             <field name="teacher_id"/>
                             <field name="tuition_fee"/>
+                            <field name="admission_id" invisible="not admission_id"/>
                         </group>
                     </group>
                     <notebook>
@@ -146,6 +160,7 @@
                 <field name="name"/>
                 <field name="student_code"/>
                 <field name="classroom_id"/>
+                <field name="academic_year"/>
                 <field name="guardian_name"/>
                 <separator/>
                 <filter name="filter_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
@@ -155,6 +170,7 @@
                 <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
                 <group>
                     <filter name="group_classroom" string="Classroom" domain="[]" context="{'group_by': 'classroom_id'}"/>
+                    <filter name="group_academic_year" string="Academic Year" domain="[]" context="{'group_by': 'academic_year'}"/>
                     <filter name="group_teacher" string="Class Teacher" domain="[]" context="{'group_by': 'teacher_id'}"/>
                     <filter name="group_gender" string="Gender" domain="[]" context="{'group_by': 'gender'}"/>
                     <filter name="group_state" string="Status" domain="[]" context="{'group_by': 'state'}"/>

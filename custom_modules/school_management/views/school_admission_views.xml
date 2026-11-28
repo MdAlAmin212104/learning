@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_admission_list" model="ir.ui.view">
+        <field name="name">school.admission.list</field>
+        <field name="model">school.admission</field>
+        <field name="arch" type="xml">
+            <list string="Admission Applications"
+                  decoration-info="state == 'draft'"
+                  decoration-warning="state == 'submitted'"
+                  decoration-success="state == 'approved'"
+                  decoration-danger="state == 'rejected'">
+                <field name="application_number"/>
+                <field name="applicant_name"/>
+                <field name="classroom_id"/>
+                <field name="academic_year"/>
+                <field name="application_date"/>
+                <field name="guardian_name"/>
+                <field name="student_id" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'submitted'"
+                       decoration-success="state == 'approved'"
+                       decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_admission_form" model="ir.ui.view">
+        <field name="name">school.admission.form</field>
+        <field name="model">school.admission</field>
+        <field name="arch" type="xml">
+            <form string="Admission Application">
+                <header>
+                    <button name="action_submit"
+                            string="Submit Application"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_approve"
+                            string="Approve &amp; Create Student"
+                            type="object"
+                            class="btn-primary"
+                            groups="school_management.group_school_manager"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_reject"
+                            string="Reject"
+                            type="object"
+                            class="btn-danger"
+                            groups="school_management.group_school_manager"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_reset_draft"
+                            string="Reset to Draft"
+                            type="object"
+                            invisible="state not in ('submitted', 'rejected')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_student"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-graduation-cap"
+                                invisible="not student_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Student</span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="image_1920" widget="image" class="oe_avatar" readonly="state in ('approved', 'rejected')"/>
+                    <div class="oe_title">
+                        <label for="application_number"/>
+                        <h2>
+                            <field name="application_number"/>
+                        </h2>
+                        <label for="applicant_name"/>
+                        <h1>
+                            <field name="applicant_name" placeholder="Applicant Full Name" readonly="state in ('approved', 'rejected')"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Applicant Information">
+                            <field name="gender" readonly="state in ('approved', 'rejected')"/>
+                            <field name="birth_date" readonly="state in ('approved', 'rejected')"/>
+                            <field name="age"/>
+                            <field name="application_date" readonly="state in ('approved', 'rejected')"/>
+                        </group>
+                        <group string="Academic Application">
+                            <field name="classroom_id" readonly="state in ('approved', 'rejected')"/>
+                            <field name="academic_year" readonly="state in ('approved', 'rejected')"/>
+                            <field name="tuition_fee" readonly="state in ('approved', 'rejected')"/>
+                        </group>
+                    </group>
+                    <group string="Review &amp; Decision" invisible="state == 'draft'">
+                        <group>
+                            <field name="student_id" invisible="not student_id"/>
+                            <field name="approved_by_id" invisible="not approved_by_id"/>
+                            <field name="approval_date" invisible="not approval_date"/>
+                        </group>
+                        <group>
+                            <field name="rejection_reason"
+                                   placeholder="Required when rejecting an application..."
+                                   readonly="state != 'submitted'"
+                                   invisible="state not in ('submitted', 'rejected')"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Subjects" name="subjects">
+                            <group>
+                                <field name="subject_ids"
+                                       widget="many2many_tags"
+                                       options="{'color_field': 'color'}"
+                                       readonly="state in ('approved', 'rejected')"/>
+                            </group>
+                        </page>
+                        <page string="Guardian &amp; Contact" name="contact">
+                            <group>
+                                <group>
+                                    <field name="email" widget="email" readonly="state in ('approved', 'rejected')"/>
+                                    <field name="phone" widget="phone" readonly="state in ('approved', 'rejected')"/>
+                                    <field name="address" readonly="state in ('approved', 'rejected')"/>
+                                </group>
+                                <group>
+                                    <field name="guardian_name" readonly="state in ('approved', 'rejected')"/>
+                                    <field name="guardian_phone" widget="phone" readonly="state in ('approved', 'rejected')"/>
+                                    <field name="previous_school" readonly="state in ('approved', 'rejected')"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Admission remarks or interview notes..." readonly="state in ('approved', 'rejected')"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_admission_kanban" model="ir.ui.view">
+        <field name="name">school.admission.kanban</field>
+        <field name="model">school.admission</field>
+        <field name="arch" type="xml">
+            <kanban class="o_school_student_card" sample="1">
+                <field name="application_number"/>
+                <field name="applicant_name"/>
+                <field name="classroom_id"/>
+                <field name="academic_year"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start mb-1">
+                            <field name="applicant_name" class="fw-bold fs-5"/>
+                            <field name="state" widget="label_selection"
+                                   options="{'classes': {'draft': 'info', 'submitted': 'warning', 'approved': 'success', 'rejected': 'danger'}}"/>
+                        </div>
+                        <div class="text-muted small">
+                            <field name="application_number"/> · <field name="academic_year"/>
+                        </div>
+                        <div class="mt-1">
+                            <field name="classroom_id"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_school_admission_search" model="ir.ui.view">
+        <field name="name">school.admission.search</field>
+        <field name="model">school.admission</field>
+        <field name="arch" type="xml">
+            <search string="Admission Applications">
+                <field name="applicant_name"/>
+                <field name="application_number"/>
+                <field name="classroom_id"/>
+                <field name="guardian_name"/>
+                <field name="academic_year"/>
+                <separator/>
+                <filter name="filter_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_submitted" string="Submitted" domain="[('state', '=', 'submitted')]"/>
+                <filter name="filter_approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="filter_rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_classroom" string="Classroom" domain="[]" context="{'group_by': 'classroom_id'}"/>
+                    <filter name="group_academic_year" string="Academic Year" domain="[]" context="{'group_by': 'academic_year'}"/>
+                    <filter name="group_state" string="Status" domain="[]" context="{'group_by': 'state'}"/>
+                    <filter name="group_application_date" string="Application Date" domain="[]" context="{'group_by': 'application_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_admission" model="ir.actions.act_window">
+        <field name="name">Admissions</field>
+        <field name="res_model">school.admission</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first admission application</p>
+        </field>
+    </record>
+</odoo>

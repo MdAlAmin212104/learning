@@ -53,6 +53,19 @@ class SchoolStudent(models.Model):
         store=True,
         readonly=True,
     )
+    academic_year = fields.Char(
+        string='Academic Year',
+        related='classroom_id.academic_year',
+        store=True,
+        readonly=True,
+    )
+    admission_id = fields.Many2one(
+        'school.admission',
+        string='Admission Application',
+        readonly=True,
+        copy=False,
+        tracking=True,
+    )
     subject_ids = fields.Many2many(
         'school.subject',
         string='Enrolled Subjects',
@@ -156,4 +169,14 @@ class SchoolStudent(models.Model):
                 'default_student_id': self.id,
                 'default_classroom_id': self.classroom_id.id,
             },
+        }
+
+    def action_view_admission(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _('Admission Application'),
+            'res_model': 'school.admission',
+            'view_mode': 'form',
+            'res_id': self.admission_id.id,
         }
