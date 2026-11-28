@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_student_enroll_wizard_form" model="ir.ui.view">
+        <field name="name">school.student.enroll.wizard.form</field>
+        <field name="model">school.student.enroll.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Enroll Student">
+                <group>
+                    <field name="student_id" readonly="1"/>
+                    <field name="classroom_id"/>
+                    <field name="admission_date"/>
+                </group>
+                <group>
+                    <field name="note" placeholder="Optional enrollment note..."/>
+                </group>
+                <footer>
+                    <button string="Confirm Enrollment"
+                            name="action_confirm_enroll"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_student_enroll_wizard" model="ir.actions.act_window">
+        <field name="name">Enroll Student</field>
+        <field name="res_model">school.student.enroll.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

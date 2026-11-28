@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_classroom_list" model="ir.ui.view">
+        <field name="name">school.classroom.list</field>
+        <field name="model">school.classroom</field>
+        <field name="arch" type="xml">
+            <list string="Classrooms">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="academic_year"/>
+                <field name="teacher_id"/>
+                <field name="student_count"/>
+                <field name="capacity"/>
+                <field name="occupancy_rate" widget="progressbar"/>
+                <field name="tuition_fee"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_classroom_form" model="ir.ui.view">
+        <field name="name">school.classroom.form</field>
+        <field name="model">school.classroom</field>
+        <field name="arch" type="xml">
+            <form string="Classroom">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_students"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-users">
+                            <field name="student_count" widget="statinfo" string="Students"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Grade 10 - Section A"/>
+                        </h1>
+                        <field name="code" placeholder="Code (e.g. G10-A)"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="academic_year"/>
+                            <field name="teacher_id"/>
+                        </group>
+                        <group>
+                            <field name="capacity"/>
+                            <field name="occupancy_rate" widget="progressbar"/>
+                            <field name="tuition_fee"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Students" name="students">
+                            <field name="student_ids" readonly="1">
+                                <list>
+                                    <field name="student_code"/>
+                                    <field name="name"/>
+                                    <field name="gender"/>
+                                    <field name="age"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Subjects" name="subjects">
+                            <field name="subject_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_classroom_search" model="ir.ui.view">
+        <field name="name">school.classroom.search</field>
+        <field name="model">school.classroom</field>
+        <field name="arch" type="xml">
+            <search string="Classrooms">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="teacher_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_teacher" string="Class Teacher" domain="[]" context="{'group_by': 'teacher_id'}"/>
+                    <filter name="group_year" string="Academic Year" domain="[]" context="{'group_by': 'academic_year'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_classroom" model="ir.actions.act_window">
+        <field name="name">Classrooms</field>
+        <field name="res_model">school.classroom</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first classroom</p>
+        </field>
+    </record>
+</odoo>

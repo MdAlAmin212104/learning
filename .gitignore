@@ -1,0 +1,6 @@
+odoo.conf
+requirements.txt
+text.txt
+venv/
+__pycache__/
+*.pyc

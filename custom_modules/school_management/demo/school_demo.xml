@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Demo Teachers -->
+    <record id="demo_teacher_1" model="school.teacher">
+        <field name="name">Dr. Mahmudul Hasan</field>
+        <field name="employee_code">TCH-001</field>
+        <field name="email">mahmudul.hasan@example.com</field>
+        <field name="phone">+880-1711-000101</field>
+        <field name="specialization">Mathematics &amp; Computer Science</field>
+        <field name="subject_ids" eval="[(6, 0, [ref('subject_math'), ref('subject_cs')])]"/>
+    </record>
+
+    <record id="demo_teacher_2" model="school.teacher">
+        <field name="name">Nusrat Jahan</field>
+        <field name="employee_code">TCH-002</field>
+        <field name="email">nusrat.jahan@example.com</field>
+        <field name="phone">+880-1711-000102</field>
+        <field name="specialization">Science &amp; English</field>
+        <field name="subject_ids" eval="[(6, 0, [ref('subject_science'), ref('subject_english')])]"/>
+    </record>
+
+    <!-- Demo Classrooms -->
+    <record id="demo_classroom_1" model="school.classroom">
+        <field name="name">Grade 10 - Section A</field>
+        <field name="code">G10-A</field>
+        <field name="academic_year">2026</field>
+        <field name="capacity">30</field>
+        <field name="tuition_fee">650.0</field>
+        <field name="teacher_id" ref="demo_teacher_1"/>
+        <field name="subject_ids" eval="[(6, 0, [ref('subject_math'), ref('subject_science'), ref('subject_cs')])]"/>
+    </record>
+
+    <record id="demo_classroom_2" model="school.classroom">
+        <field name="name">Grade 9 - Section B</field>
+        <field name="code">G09-B</field>
+        <field name="academic_year">2026</field>
+        <field name="capacity">25</field>
+        <field name="tuition_fee">550.0</field>
+        <field name="teacher_id" ref="demo_teacher_2"/>
+        <field name="subject_ids" eval="[(6, 0, [ref('subject_english'), ref('subject_science')])]"/>
+    </record>
+
+    <!-- Demo Students -->
+    <record id="demo_student_1" model="school.student">
+        <field name="name">Rahim Ahmed</field>
+        <field name="gender">male</field>
+        <field name="birth_date">2010-05-14</field>
+        <field name="email">rahim.ahmed@example.com</field>
+        <field name="phone">+880-1811-100001</field>
+        <field name="guardian_name">Kamal Ahmed</field>
+        <field name="guardian_phone">+880-1711-200001</field>
+        <field name="classroom_id" ref="demo_classroom_1"/>
+        <field name="subject_ids" eval="[(6, 0, [ref('subject_math'), ref('subject_science'), ref('subject_cs')])]"/>
+        <field name="tuition_fee">650.0</field>
+        <field name="state">enrolled</field>
+    </record>
+
+    <record id="demo_student_2" model="school.student">
+        <field name="name">Tasnim Akter</field>
+        <field name="gender">female</field>
+        <field name="birth_date">2010-11-20</field>
+        <field name="email">tasnim.akter@example.com</field>
+        <field name="phone">+880-1811-100002</field>
+        <field name="guardian_name">Salma Akter</field>
+        <field name="guardian_phone">+880-1711-200002</field>
+        <field name="classroom_id" ref="demo_classroom_1"/>
+        <field name="subject_ids" eval="[(6, 0, [ref('subject_math'), ref('subject_cs')])]"/>
+        <field name="tuition_fee">650.0</field>
+        <field name="state">enrolled</field>
+    </record>
+
+    <record id="demo_student_3" model="school.student">
+        <field name="name">Karim Hasan</field>
+        <field name="gender">male</field>
+        <field name="birth_date">2011-02-08</field>
+        <field name="email">karim.hasan@example.com</field>
+        <field name="phone">+880-1811-100003</field>
+        <field name="guardian_name">Rafiq Hasan</field>
+        <field name="guardian_phone">+880-1711-200003</field>
+        <field name="classroom_id" ref="demo_classroom_2"/>
+        <field name="subject_ids" eval="[(6, 0, [ref('subject_english'), ref('subject_science')])]"/>
+        <field name="tuition_fee">550.0</field>
+        <field name="state">draft</field>
+    </record>
+</odoo>

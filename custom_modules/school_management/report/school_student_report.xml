@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_school_student_card" model="ir.actions.report">
+        <field name="name">Student Profile Card</field>
+        <field name="model">school.student</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">school_management.report_school_student_card</field>
+        <field name="print_report_name">'Student Card - %s' % (object.name).replace('/', '')</field>
+        <field name="binding_model_id" ref="model_school_student"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_school_student_card">
+        <t t-call="web.basic_layout">
+            <div class="page">
+                <t t-foreach="docs" t-as="student">
+                    <div style="border: 1px solid #333; border-radius: 6px; padding: 16px; margin-bottom: 16px; page-break-inside: avoid;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0d6efd; padding-bottom: 8px; margin-bottom: 12px;">
+                            <div>
+                                <h3 style="margin: 0; color: #0d6efd;">School Management - Student Card</h3>
+                                <small t-out="student.student_code"/>
+                            </div>
+                            <span style="padding: 4px 10px; border: 1px solid #666; border-radius: 4px; text-transform: uppercase;" t-field="student.state"/>
+                        </div>
+                        <table class="table table-sm table-borderless" style="width: 100%;">
+                            <tr>
+                                <td style="width: 25%; vertical-align: top;">
+                                    <img t-if="student.image_1920" t-att-src="image_data_uri(student.image_1920)" style="max-width: 110px; max-height: 110px; border-radius: 4px;" alt="Student Photo"/>
+                                </td>
+                                <td style="width: 75%; vertical-align: top;">
+                                    <p><strong>Name:</strong> <span t-field="student.name"/></p>
+                                    <p><strong>Classroom:</strong> <span t-field="student.classroom_id.name"/></p>
+                                    <p><strong>Class Teacher:</strong> <span t-field="student.teacher_id.name"/></p>
+                                    <p><strong>Guardian:</strong> <span t-field="student.guardian_name"/> (<span t-field="student.guardian_phone"/>)</p>
+                                    <p><strong>Admission Date:</strong> <span t-field="student.admission_date"/></p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_school_root"
+              name="School Management"
+              groups="school_management.group_school_user"
+              sequence="10"/>
+
+    <menuitem id="menu_school_students"
+              name="Students"
+              parent="menu_school_root"
+              action="action_school_student"
+              sequence="10"/>
+
+    <menuitem id="menu_school_classrooms"
+              name="Classrooms"
+              parent="menu_school_root"
+              action="action_school_classroom"
+              sequence="20"/>
+
+    <menuitem id="menu_school_teachers"
+              name="Teachers"
+              parent="menu_school_root"
+              action="action_school_teacher"
+              sequence="30"/>
+
+    <menuitem id="menu_school_config"
+              name="Configuration"
+              parent="menu_school_root"
+              groups="school_management.group_school_manager"
+              sequence="90"/>
+
+    <menuitem id="menu_school_subjects"
+              name="Subjects"
+              parent="menu_school_config"
+              action="action_school_subject"
+              sequence="10"/>
+</odoo>

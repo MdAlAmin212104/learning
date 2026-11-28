@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="subject_math" model="school.subject">
+        <field name="name">Mathematics</field>
+        <field name="code">MATH-101</field>
+        <field name="credit_hours">4.0</field>
+        <field name="color">1</field>
+        <field name="description">Core algebra, geometry, and analytical problem solving.</field>
+    </record>
+
+    <record id="subject_science" model="school.subject">
+        <field name="name">General Science</field>
+        <field name="code">SCI-101</field>
+        <field name="credit_hours">3.5</field>
+        <field name="color">2</field>
+        <field name="description">Fundamentals of physics, chemistry, and biology.</field>
+    </record>
+
+    <record id="subject_english" model="school.subject">
+        <field name="name">English Literature</field>
+        <field name="code">ENG-101</field>
+        <field name="credit_hours">3.0</field>
+        <field name="color">4</field>
+        <field name="description">Reading comprehension, composition, and communication skills.</field>
+    </record>
+
+    <record id="subject_cs" model="school.subject">
+        <field name="name">Computer Science</field>
+        <field name="code">CS-101</field>
+        <field name="credit_hours">4.0</field>
+        <field name="color">7</field>
+        <field name="description">Programming fundamentals, logic, and data structures.</field>
+    </record>
+</odoo>
