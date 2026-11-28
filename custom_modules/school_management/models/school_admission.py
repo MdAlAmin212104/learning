@@ -6,8 +6,9 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 class SchoolAdmission(models.Model):
     _name = 'school.admission'
     _description = 'Student Admission Application'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['mail.thread', 'mail.activity.mixin', 'avatar.mixin']
     _order = 'application_date desc, id desc'
+    _avatar_name_field = 'applicant_name'
 
     application_number = fields.Char(
         string='Application Number',
@@ -17,7 +18,6 @@ class SchoolAdmission(models.Model):
         default=lambda self: _('New'),
     )
     applicant_name = fields.Char(string='Applicant Name', required=True, tracking=True)
-    image_1920 = fields.Image(string='Photo', max_width=1920, max_height=1920)
     gender = fields.Selection(
         [
             ('male', 'Male'),

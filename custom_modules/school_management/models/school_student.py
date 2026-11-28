@@ -6,7 +6,7 @@ from odoo.exceptions import UserError, ValidationError
 class SchoolStudent(models.Model):
     _name = 'school.student'
     _description = 'School Student'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['mail.thread', 'mail.activity.mixin', 'avatar.mixin']
     _order = 'student_code desc, id desc'
 
     student_code = fields.Char(
@@ -17,7 +17,6 @@ class SchoolStudent(models.Model):
         default=lambda self: _('New'),
     )
     name = fields.Char(string='Full Name', required=True, tracking=True)
-    image_1920 = fields.Image(string='Photo', max_width=1920, max_height=1920)
     gender = fields.Selection(
         [
             ('male', 'Male'),

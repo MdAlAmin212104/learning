@@ -8,6 +8,7 @@
                   decoration-info="state == 'draft'"
                   decoration-success="state == 'enrolled'"
                   decoration-muted="state == 'cancelled'">
+                <field name="avatar_128" widget="image" options="{'size': [28, 28], 'img_class': 'rounded-3'}" width="36" nolabel="1"/>
                 <field name="student_code"/>
                 <field name="name"/>
                 <field name="classroom_id"/>
@@ -69,7 +70,7 @@
                     </div>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <field name="active" invisible="1"/>
-                    <field name="image_1920" widget="image" class="oe_avatar"/>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'avatar_128'}"/>
                     <div class="oe_title">
                         <label for="student_code"/>
                         <h2>
@@ -129,23 +130,29 @@
         <field name="model">school.student</field>
         <field name="arch" type="xml">
             <kanban class="o_school_student_card" sample="1">
+                <field name="avatar_128"/>
                 <field name="student_code"/>
                 <field name="name"/>
                 <field name="classroom_id"/>
                 <field name="state"/>
                 <templates>
-                    <t t-name="card">
-                        <div class="d-flex justify-content-between align-items-start mb-1">
-                            <field name="name" class="fw-bold fs-5"/>
-                            <field name="state" widget="label_selection"
-                                   options="{'classes': {'draft': 'info', 'enrolled': 'success', 'graduated': 'primary', 'cancelled': 'danger'}}"/>
-                        </div>
-                        <div class="text-muted small">
-                            <field name="student_code"/>
-                        </div>
-                        <div class="mt-1">
-                            <field name="classroom_id"/>
-                        </div>
+                    <t t-name="card" class="flex-row gap-2">
+                        <aside>
+                            <field name="avatar_128" widget="image" options="{'size': [64, 64], 'img_class': 'rounded object-fit-cover'}"/>
+                        </aside>
+                        <main class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                <field name="name" class="fw-bold fs-5"/>
+                                <field name="state" widget="label_selection"
+                                       options="{'classes': {'draft': 'info', 'enrolled': 'success', 'graduated': 'primary', 'cancelled': 'danger'}}"/>
+                            </div>
+                            <div class="text-muted small">
+                                <field name="student_code"/>
+                            </div>
+                            <div class="mt-1">
+                                <field name="classroom_id"/>
+                            </div>
+                        </main>
                     </t>
                 </templates>
             </kanban>
