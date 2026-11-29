@@ -60,6 +60,7 @@ class SchoolAdmission(models.Model):
     subject_ids = fields.Many2many(
         'school.subject',
         string='Subjects',
+        groups='school_management.group_school_manager',
     )
     tuition_fee = fields.Float(
         string='Monthly Tuition Fee',
@@ -129,7 +130,8 @@ class SchoolAdmission(models.Model):
             if self.classroom_id.academic_year:
                 self.academic_year = self.classroom_id.academic_year
             self.tuition_fee = self.classroom_id.tuition_fee
-            self.subject_ids = self.classroom_id.subject_ids
+            if self.env.user.has_group('school_management.group_school_manager'):
+                self.subject_ids = self.classroom_id.subject_ids
 
     @api.constrains('birth_date')
     def _check_birth_date(self):

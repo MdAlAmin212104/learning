@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_student_portal_wizard_form" model="ir.ui.view">
+        <field name="name">school.student.portal.wizard.form</field>
+        <field name="model">school.student.portal.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create Student Portal Login">
+                <div class="alert alert-info" role="alert">
+                    This creates a restricted <strong>Portal</strong> account. When this student logs in,
+                    they can view <strong>only their own profile</strong> and cannot access other students,
+                    admissions, dashboard, or backend menus.
+                </div>
+                <group>
+                    <field name="student_id" readonly="1"/>
+                    <field name="login" placeholder="e.g. rahim@school.edu or stu00001"/>
+                    <field name="password" password="True" placeholder="Minimum 4 characters"/>
+                </group>
+                <footer>
+                    <button string="Create Login"
+                            name="action_create_portal_user"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_student_portal_wizard" model="ir.actions.act_window">
+        <field name="name">Create Student Login</field>
+        <field name="res_model">school.student.portal.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

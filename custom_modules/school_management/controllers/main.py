@@ -9,6 +9,8 @@ class SchoolController(http.Controller):
 
     @http.route('/school/students', type='http', auth='user', website=False)
     def list_students_html(self, **kwargs):
+        if not request.env.user.has_group('school_management.group_school_user'):
+            return request.redirect('/my/student')
         students = request.env['school.student'].search([('state', '=', 'enrolled')])
         rows = ''.join(
             f'<tr>'
@@ -37,6 +39,8 @@ class SchoolController(http.Controller):
 
     @http.route('/school/api/students', type='http', auth='user', methods=['GET'], website=False)
     def list_students_json(self, **kwargs):
+        if not request.env.user.has_group('school_management.group_school_user'):
+            return request.make_json_response({'error': 'Access denied'}, status=403)
         students = request.env['school.student'].search([])
         payload = [
             {

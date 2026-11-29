@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home_menu_student" name="Portal Breadcrumbs: Student Profile" inherit_id="portal.portal_breadcrumbs" priority="20">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'student_profile'" class="breadcrumb-item active">
+                My Student Profile
+            </li>
+        </xpath>
+    </template>
+
+    <template id="portal_my_home_student" name="Portal My Home: Student Profile" inherit_id="portal.portal_my_home" priority="15">
+        <xpath expr="//div[@id='oe_structure_portal_my_home_1']" position="after">
+            <div t-if="student_profile" class="card border-0 shadow-sm mb-4">
+                <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div t-field="student_profile.avatar_128"
+                             t-options="{'widget': 'image', 'qweb_img_responsive': False, 'class': 'rounded-circle border', 'style': 'width: 64px; height: 64px; object-fit: cover;'}"/>
+                        <div>
+                            <h5 class="mb-1 fw-bold" t-out="student_profile.name"/>
+                            <div class="text-muted small">
+                                <span t-out="student_profile.student_code"/>
+                                <t t-if="student_profile.classroom_id">
+                                    · <span t-out="student_profile.classroom_id.name"/>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="/my/student" class="btn btn-primary btn-sm">
+                            <i class="fa fa-id-card-o me-1"/> View My Profile
+                        </a>
+                        <a href="/my/student/card" class="btn btn-outline-secondary btn-sm">
+                            <i class="fa fa-download me-1"/> ID Card PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="portal_my_student_profile" name="My Student Profile">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+                <t t-if="not student">
+                    <div class="alert alert-info shadow-sm" role="alert">
+                        <h5 class="alert-heading mb-1">No Student Profile Linked</h5>
+                        <p class="mb-0">
+                            Your login account is not linked to any student profile yet. Please contact your School Administrator.
+                        </p>
+                    </div>
+                </t>
+
+                <t t-if="student">
+                    <!-- Top Student Identity Card -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body p-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div t-field="student.avatar_128"
+                                     t-options="{'widget': 'image', 'qweb_img_responsive': False, 'class': 'rounded-circle border', 'style': 'width: 88px; height: 88px; object-fit: cover;'}"/>
+                                <div>
+                                    <div class="text-muted small fw-semibold" t-out="student.student_code"/>
+                                    <h2 class="mb-1 fw-bold" t-out="student.name"/>
+                                    <span t-attf-class="badge rounded-pill #{ 'text-bg-success' if student.state == 'enrolled' else ('text-bg-primary' if student.state == 'graduated' else ('text-bg-danger' if student.state == 'cancelled' else 'text-bg-info')) }"
+                                          t-out="state_label"/>
+                                </div>
+                            </div>
+                            <div>
+                                <a href="/my/student/card" class="btn btn-primary">
+                                    <i class="fa fa-file-pdf-o me-1"/> Download ID Card (PDF)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <!-- Academic Information -->
+                        <div class="col-lg-6">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-header bg-white py-3">
+                                    <h5 class="mb-0 fw-bold">
+                                        <i class="fa fa-graduation-cap text-primary me-2"/>Academic Information
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <table class="table table-sm table-borderless mb-3">
+                                        <tr>
+                                            <th class="text-muted" style="width: 40%;">Classroom</th>
+                                            <td class="fw-semibold" t-out="student.classroom_id.name or 'Not Assigned'"/>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-muted">Academic Year</th>
+                                            <td t-out="student.academic_year or '-'"/>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-muted">Class Teacher</th>
+                                            <td t-out="student.teacher_id.name or 'Not Assigned'"/>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-muted">Admission Date</th>
+                                            <td t-out="student.admission_date or '-'"/>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-muted">Monthly Tuition Fee</th>
+                                            <td t-out="'%.2f' % (student.tuition_fee or 0.0)"/>
+                                        </tr>
+                                    </table>
+                                    <div>
+                                        <div class="text-muted small fw-semibold mb-2">Enrolled Subjects</div>
+                                        <t t-if="student.subject_ids">
+                                            <div class="d-flex flex-wrap gap-2">
+                                                <t t-foreach="student.subject_ids" t-as="subj">
+                                                    <span class="badge text-bg-light border text-dark px-2 py-1">
+                                                        <t t-out="subj.code"/> - <t t-out="subj.name"/>
+                                                    </span>
+                                                </t>
+                                            </div>
+                                        </t>
+                                        <t t-else="">
+                                            <span class="text-muted small">No subjects assigned yet.</span>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Personal & Guardian Information -->
+                        <div class="col-lg-6">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-header bg-white py-3">
+                                    <h5 class="mb-0 fw-bold">
+                                        <i class="fa fa-user text-primary me-2"/>Personal &amp; Guardian Details
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <table class="table table-sm table-borderless mb-0">
+                                        <tr>
+                                            <th class="text-muted" style="width: 40%;">Gender</th>
+                                            <td t-out="gender_label or '-'"/>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-muted">Date of Birth</th>
+                                            <td t-out="student.birth_date or '-'"/>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-muted">Age</th>
+                                            <td t-out="student.age or '-'"/>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-muted">Email</th>
+                                            <td t-out="student.email or '-'"/>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-muted">Phone</th>
+                                            <td t-out="student.phone or '-'"/>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-muted">Address</th>
+                                            <td t-out="student.address or '-'"/>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-muted">Guardian Name</th>
+                                            <td t-out="student.guardian_name or '-'"/>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-muted">Guardian Phone</th>
+                                            <td t-out="student.guardian_phone or '-'"/>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,13 +1,17 @@
 id,name,model_id,group_id/id,operation,domain
-access_school_subject_user,school.subject.user,school.subject,group_school_user,r,
 access_school_subject_manager,school.subject.manager,school.subject,group_school_manager,crud,
-access_school_teacher_user,school.teacher.user,school.teacher,group_school_user,cru,
+access_school_teacher_user,school.teacher.user,school.teacher,group_school_user,ru,
 access_school_teacher_manager,school.teacher.manager,school.teacher,group_school_manager,crud,
-access_school_classroom_user,school.classroom.user,school.classroom,group_school_user,cru,
+access_school_classroom_user,school.classroom.user,school.classroom,group_school_user,ru,
 access_school_classroom_manager,school.classroom.manager,school.classroom,group_school_manager,crud,
-access_school_student_user,school.student.user,school.student,group_school_user,cru,
+access_school_student_user,school.student.user,school.student,group_school_user,ru,
 access_school_student_manager,school.student.manager,school.student,group_school_manager,crud,
-access_school_admission_user,school.admission.user,school.admission,group_school_user,cru,
+access_school_admission_user,school.admission.user,school.admission,group_school_user,ru,
 access_school_admission_manager,school.admission.manager,school.admission,group_school_manager,crud,
 access_school_student_enroll_wizard_user,school.student.enroll.wizard.user,school.student.enroll.wizard,group_school_user,crud,
 access_school_student_enroll_wizard_manager,school.student.enroll.wizard.manager,school.student.enroll.wizard,group_school_manager,crud,
+access_school_student_portal,school.student.portal,school.student,base.group_portal,r,"[('user_id', '=', user.id)]"
+access_school_classroom_portal,school.classroom.portal,school.classroom,base.group_portal,r,"[('student_ids', 'any', [('user_id', '=', user.id)])]"
+access_school_teacher_portal,school.teacher.portal,school.teacher,base.group_portal,r,"[('classroom_ids', 'any', [('student_ids', 'any', [('user_id', '=', user.id)])])]"
+access_school_subject_portal,school.subject.portal,school.subject,base.group_portal,r,
+access_school_student_portal_wizard_manager,school.student.portal.wizard.manager,school.student.portal.wizard,group_school_manager,crud,

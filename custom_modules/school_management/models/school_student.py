@@ -65,9 +65,17 @@ class SchoolStudent(models.Model):
         copy=False,
         tracking=True,
     )
+    user_id = fields.Many2one(
+        'res.users',
+        string='Student Login Account',
+        copy=False,
+        tracking=True,
+        help='Portal user account linked to this student for individual login.',
+    )
     subject_ids = fields.Many2many(
         'school.subject',
         string='Enrolled Subjects',
+        groups='school_management.group_school_manager,base.group_portal',
     )
     tuition_fee = fields.Float(
         string='Monthly Tuition Fee',
@@ -93,6 +101,10 @@ class SchoolStudent(models.Model):
         'unique(student_code)',
         'Student ID must be unique!',
     )
+    _user_id_unique = models.Constraint(
+        'unique(user_id)',
+        'This login account is already linked to another student!',
+    )
 
     @api.depends('birth_date')
     def _compute_age(self):
@@ -110,7 +122,8 @@ class SchoolStudent(models.Model):
     def _onchange_classroom_id(self):
         if self.classroom_id:
             self.tuition_fee = self.classroom_id.tuition_fee
-            self.subject_ids = self.classroom_id.subject_ids
+            if self.env.user.has_group('school_management.group_school_manager'):
+                self.subject_ids = self.classroom_id.subject_ids
 
     @api.constrains('birth_date')
     def _check_birth_date(self):
@@ -167,6 +180,20 @@ class SchoolStudent(models.Model):
             'context': {
                 'default_student_id': self.id,
                 'default_classroom_id': self.classroom_id.id,
+            },
+        }
+
+    def action_open_portal_wizard(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _('Create Student Login'),
+            'res_model': 'school.student.portal.wizard',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {
+                'default_student_id': self.id,
+                'default_login': self.email or '',
             },
         }
 

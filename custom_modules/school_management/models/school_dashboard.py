@@ -39,9 +39,10 @@ class SchoolDashboard(models.Model):
 
         enrolled_rate = round((enrolled_count / total_students) * 100.0, 1) if total_students else 0.0
 
+        is_manager = self.env.user.has_group('school_management.group_school_manager')
         total_teachers = Teacher.search_count([])
         total_classrooms = len(classrooms)
-        total_subjects = Subject.search_count([])
+        total_subjects = Subject.search_count([]) if is_manager else 0
 
         total_capacity = sum(classrooms.mapped('capacity'))
         total_occupied = sum(classrooms.mapped('student_count'))
@@ -139,6 +140,7 @@ class SchoolDashboard(models.Model):
         ]
 
         return {
+            'is_manager': self.env.user.has_group('school_management.group_school_manager'),
             'academic_years': academic_years,
             'selected_year': selected_year,
             'kpis': {

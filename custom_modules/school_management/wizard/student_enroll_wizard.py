@@ -21,7 +21,9 @@ class StudentEnrollWizard(models.TransientModel):
             'classroom_id': self.classroom_id.id,
             'admission_date': self.admission_date,
             'tuition_fee': self.classroom_id.tuition_fee,
-            'subject_ids': [(6, 0, self.classroom_id.subject_ids.ids)],
+        })
+        self.student_id.sudo().write({
+            'subject_ids': [(6, 0, self.classroom_id.sudo().subject_ids.ids)],
         })
         self.student_id.action_enroll()
         if self.note:

@@ -24,6 +24,7 @@
                 <field name="guardian_phone" optional="hide"/>
                 <field name="tuition_fee" optional="show"/>
                 <field name="admission_id" optional="hide"/>
+                <field name="user_id" optional="hide"/>
                 <field name="state" widget="badge" optional="show"
                        decoration-info="state == 'draft'"
                        decoration-success="state == 'enrolled'"
@@ -48,6 +49,11 @@
                             string="Enroll Directly"
                             type="object"
                             invisible="state != 'draft'"/>
+                    <button name="action_open_portal_wizard"
+                            string="Create Student Login"
+                            type="object"
+                            groups="school_management.group_school_manager"
+                            invisible="user_id"/>
                     <button name="action_graduate"
                             string="Mark Graduated"
                             type="object"
@@ -101,10 +107,11 @@
                             <field name="teacher_id"/>
                             <field name="tuition_fee"/>
                             <field name="admission_id" invisible="not admission_id"/>
+                            <field name="user_id" readonly="1" invisible="not user_id"/>
                         </group>
                     </group>
                     <notebook>
-                        <page string="Academic Details" name="academic">
+                        <page string="Academic Details" name="academic" groups="school_management.group_school_manager">
                             <group>
                                 <field name="subject_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
                             </group>

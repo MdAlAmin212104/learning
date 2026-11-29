@@ -120,15 +120,10 @@ export class SchoolDashboard extends Component {
     }
 
     openSubjects() {
-        this.action.doAction({
-            type: "ir.actions.act_window",
-            name: "Subjects",
-            res_model: "school.subject",
-            views: [
-                [false, "list"],
-                [false, "form"],
-            ],
-        });
+        if (!this.state.data?.is_manager) {
+            return;
+        }
+        this.action.doAction("school_management.action_school_subject");
     }
 
     openRecord(resModel, resId) {

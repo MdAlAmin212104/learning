@@ -20,6 +20,7 @@ class SchoolTeacher(models.Model):
     subject_ids = fields.Many2many(
         'school.subject',
         string='Subjects Taught',
+        groups='school_management.group_school_manager',
     )
     classroom_ids = fields.One2many(
         'school.classroom',

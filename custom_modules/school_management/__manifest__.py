@@ -33,6 +33,7 @@ Key Features:
     'depends': [
         'base',
         'mail',
+        'portal',
     ],
     'external_dependencies': {
         'python': [],  # e.g. ['requests']
@@ -44,6 +45,7 @@ Key Features:
         'data/ir_sequence_data.xml',
         'data/school_subject_data.xml',
         'wizard/student_enroll_wizard_views.xml',
+        'wizard/student_portal_wizard_views.xml',
         'report/school_student_report.xml',
         'views/school_subject_views.xml',
         'views/school_teacher_views.xml',
@@ -51,6 +53,7 @@ Key Features:
         'views/school_student_views.xml',
         'views/school_admission_views.xml',
         'views/school_dashboard_views.xml',
+        'views/school_portal_templates.xml',
         'views/school_menus.xml',
     ],
     'demo': [

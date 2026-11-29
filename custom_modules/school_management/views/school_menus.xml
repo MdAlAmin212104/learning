@@ -45,5 +45,6 @@
               name="Subjects"
               parent="menu_school_config"
               action="action_school_subject"
+              groups="school_management.group_school_manager"
               sequence="10"/>
 </odoo>

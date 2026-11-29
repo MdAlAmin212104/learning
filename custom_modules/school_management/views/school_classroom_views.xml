@@ -13,7 +13,7 @@
                 <field name="capacity" optional="show"/>
                 <field name="occupancy_rate" widget="progressbar" optional="show"/>
                 <field name="tuition_fee" optional="show"/>
-                <field name="subject_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="hide"/>
+                <field name="subject_ids" widget="many2many_tags" options="{'color_field': 'color'}" groups="school_management.group_school_manager" optional="hide"/>
             </list>
         </field>
     </record>
@@ -64,7 +64,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="Subjects" name="subjects">
+                        <page string="Subjects" name="subjects" groups="school_management.group_school_manager">
                             <field name="subject_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
                         </page>
                     </notebook>
