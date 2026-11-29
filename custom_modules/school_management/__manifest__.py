@@ -50,6 +50,7 @@ Key Features:
         'views/school_classroom_views.xml',
         'views/school_student_views.xml',
         'views/school_admission_views.xml',
+        'views/school_dashboard_views.xml',
         'views/school_menus.xml',
     ],
     'demo': [
@@ -61,6 +62,9 @@ Key Features:
     'assets': {
         'web.assets_backend': [
             'school_management/static/src/scss/school_management.scss',
+            'school_management/static/src/dashboard/school_dashboard.scss',
+            'school_management/static/src/dashboard/school_dashboard.xml',
+            'school_management/static/src/dashboard/school_dashboard.js',
         ],
     },
     'countries': [],     # Optional ISO country codes, e.g. ['bd']

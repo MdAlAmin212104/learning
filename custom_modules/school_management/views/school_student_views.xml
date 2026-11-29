@@ -8,16 +8,23 @@
                   decoration-info="state == 'draft'"
                   decoration-success="state == 'enrolled'"
                   decoration-muted="state == 'cancelled'">
-                <field name="avatar_128" widget="image" options="{'size': [28, 28], 'img_class': 'rounded-3'}" width="36" nolabel="1"/>
-                <field name="student_code"/>
-                <field name="name"/>
-                <field name="classroom_id"/>
-                <field name="academic_year"/>
-                <field name="teacher_id"/>
-                <field name="gender"/>
-                <field name="age"/>
-                <field name="tuition_fee"/>
-                <field name="state" widget="badge"
+                <field name="avatar_128" string="Photo" widget="image" options="{'size': [28, 28], 'img_class': 'rounded-3'}" width="36" nolabel="1" optional="show"/>
+                <field name="student_code" optional="show"/>
+                <field name="name" optional="show"/>
+                <field name="classroom_id" optional="show"/>
+                <field name="academic_year" optional="show"/>
+                <field name="teacher_id" optional="show"/>
+                <field name="gender" optional="show"/>
+                <field name="birth_date" optional="hide"/>
+                <field name="age" optional="show"/>
+                <field name="admission_date" optional="hide"/>
+                <field name="email" optional="hide"/>
+                <field name="phone" optional="hide"/>
+                <field name="guardian_name" optional="hide"/>
+                <field name="guardian_phone" optional="hide"/>
+                <field name="tuition_fee" optional="show"/>
+                <field name="admission_id" optional="hide"/>
+                <field name="state" widget="badge" optional="show"
                        decoration-info="state == 'draft'"
                        decoration-success="state == 'enrolled'"
                        decoration-primary="state == 'graduated'"

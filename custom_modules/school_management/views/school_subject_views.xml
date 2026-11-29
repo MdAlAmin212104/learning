@@ -5,11 +5,11 @@
         <field name="model">school.subject</field>
         <field name="arch" type="xml">
             <list string="Subjects" editable="bottom">
-                <field name="code"/>
-                <field name="name"/>
-                <field name="credit_hours"/>
-                <field name="color" widget="color_picker"/>
-                <field name="description"/>
+                <field name="code" optional="show"/>
+                <field name="name" optional="show"/>
+                <field name="credit_hours" optional="show"/>
+                <field name="color" widget="color_picker" optional="show"/>
+                <field name="description" optional="show"/>
             </list>
         </field>
     </record>

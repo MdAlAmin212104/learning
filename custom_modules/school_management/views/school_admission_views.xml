@@ -9,15 +9,25 @@
                   decoration-warning="state == 'submitted'"
                   decoration-success="state == 'approved'"
                   decoration-danger="state == 'rejected'">
-                <field name="avatar_128" widget="image" options="{'size': [28, 28], 'img_class': 'rounded-3'}" width="36" nolabel="1"/>
-                <field name="application_number"/>
-                <field name="applicant_name"/>
-                <field name="classroom_id"/>
-                <field name="academic_year"/>
-                <field name="application_date"/>
-                <field name="guardian_name"/>
+                <field name="avatar_128" string="Photo" widget="image" options="{'size': [28, 28], 'img_class': 'rounded-3'}" width="36" nolabel="1" optional="show"/>
+                <field name="application_number" optional="show"/>
+                <field name="applicant_name" optional="show"/>
+                <field name="classroom_id" optional="show"/>
+                <field name="academic_year" optional="show"/>
+                <field name="application_date" optional="show"/>
+                <field name="gender" optional="hide"/>
+                <field name="birth_date" optional="hide"/>
+                <field name="age" optional="hide"/>
+                <field name="email" optional="hide"/>
+                <field name="phone" optional="hide"/>
+                <field name="guardian_name" optional="show"/>
+                <field name="guardian_phone" optional="hide"/>
+                <field name="previous_school" optional="hide"/>
+                <field name="tuition_fee" optional="hide"/>
                 <field name="student_id" optional="show"/>
-                <field name="state" widget="badge"
+                <field name="approved_by_id" optional="hide"/>
+                <field name="approval_date" optional="hide"/>
+                <field name="state" widget="badge" optional="show"
                        decoration-info="state == 'draft'"
                        decoration-warning="state == 'submitted'"
                        decoration-success="state == 'approved'"

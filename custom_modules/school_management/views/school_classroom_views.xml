@@ -5,14 +5,15 @@
         <field name="model">school.classroom</field>
         <field name="arch" type="xml">
             <list string="Classrooms">
-                <field name="code"/>
-                <field name="name"/>
-                <field name="academic_year"/>
-                <field name="teacher_id"/>
-                <field name="student_count"/>
-                <field name="capacity"/>
-                <field name="occupancy_rate" widget="progressbar"/>
-                <field name="tuition_fee"/>
+                <field name="code" optional="show"/>
+                <field name="name" optional="show"/>
+                <field name="academic_year" optional="show"/>
+                <field name="teacher_id" optional="show"/>
+                <field name="student_count" optional="show"/>
+                <field name="capacity" optional="show"/>
+                <field name="occupancy_rate" widget="progressbar" optional="show"/>
+                <field name="tuition_fee" optional="show"/>
+                <field name="subject_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="hide"/>
             </list>
         </field>
     </record>

@@ -5,12 +5,14 @@
         <field name="model">school.teacher</field>
         <field name="arch" type="xml">
             <list string="Teachers">
-                <field name="employee_code"/>
-                <field name="name"/>
-                <field name="specialization"/>
-                <field name="email"/>
-                <field name="phone"/>
-                <field name="classroom_count"/>
+                <field name="employee_code" optional="show"/>
+                <field name="name" optional="show"/>
+                <field name="specialization" optional="show"/>
+                <field name="hire_date" optional="hide"/>
+                <field name="email" optional="show"/>
+                <field name="phone" optional="show"/>
+                <field name="subject_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="hide"/>
+                <field name="classroom_count" optional="show"/>
             </list>
         </field>
     </record>

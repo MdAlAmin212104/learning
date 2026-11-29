@@ -5,6 +5,12 @@
               groups="school_management.group_school_user"
               sequence="10"/>
 
+    <menuitem id="menu_school_dashboard"
+              name="Dashboard"
+              parent="menu_school_root"
+              action="action_school_dashboard"
+              sequence="1"/>
+
     <menuitem id="menu_school_admissions"
               name="Admissions"
               parent="menu_school_root"
