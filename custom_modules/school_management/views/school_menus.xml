@@ -38,13 +38,11 @@
     <menuitem id="menu_school_config"
               name="Configuration"
               parent="menu_school_root"
-              groups="school_management.group_school_manager"
               sequence="90"/>
 
     <menuitem id="menu_school_subjects"
               name="Subjects"
               parent="menu_school_config"
               action="action_school_subject"
-              groups="school_management.group_school_manager"
               sequence="10"/>
 </odoo>

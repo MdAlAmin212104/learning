@@ -111,8 +111,7 @@
                         </div>
                     </div>
 
-                    <div t-if="this.state.data.is_manager"
-                         class="o_sd_kpi_card o_sd_clickable"
+                    <div class="o_sd_kpi_card o_sd_clickable"
                          t-on-click="() => this.openSubjects()">
                         <div class="o_sd_kpi_top">
                             <span class="o_sd_kpi_label">Active Subjects</span>

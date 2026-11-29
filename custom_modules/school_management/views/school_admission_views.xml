@@ -117,7 +117,7 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="Subjects" name="subjects" groups="school_management.group_school_manager">
+                        <page string="Subjects" name="subjects">
                             <group>
                                 <field name="subject_ids"
                                        widget="many2many_tags"

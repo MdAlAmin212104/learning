@@ -111,7 +111,7 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="Academic Details" name="academic" groups="school_management.group_school_manager">
+                        <page string="Academic Details" name="academic">
                             <group>
                                 <field name="subject_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
                             </group>

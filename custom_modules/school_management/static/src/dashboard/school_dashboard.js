@@ -120,9 +120,6 @@ export class SchoolDashboard extends Component {
     }
 
     openSubjects() {
-        if (!this.state.data?.is_manager) {
-            return;
-        }
         this.action.doAction("school_management.action_school_subject");
     }
 
