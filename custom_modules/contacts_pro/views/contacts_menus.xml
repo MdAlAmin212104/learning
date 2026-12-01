@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_contacts_pro_dashboard"
+              name="Dashboard"
+              parent="contacts.menu_contacts"
+              action="action_contacts_pro_dashboard"
+              sequence="1"/>
+
+    <menuitem id="menu_contacts_pro_vip"
+              name="VIP &amp; Key Accounts"
+              parent="contacts.menu_contacts"
+              action="action_contacts_pro_vip"
+              sequence="3"/>
+
+    <menuitem id="menu_contacts_pro_interactions"
+              name="Interaction Logs"
+              parent="contacts.menu_contacts"
+              action="action_contact_interaction"
+              sequence="4"/>
+</odoo>

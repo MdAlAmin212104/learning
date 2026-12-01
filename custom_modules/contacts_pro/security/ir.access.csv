@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_contact_interaction_base_user,contact.interaction.base.user,contact.interaction,base.group_user,cru,
+access_contact_interaction_manager,contact.interaction.manager,contact.interaction,group_contacts_pro_manager,crud,
+access_contact_log_wizard_base_user,contact.log.interaction.wizard.base.user,contact.log.interaction.wizard,base.group_user,crud,
+access_contact_log_wizard_manager,contact.log.interaction.wizard.manager,contact.log.interaction.wizard,group_contacts_pro_manager,crud,

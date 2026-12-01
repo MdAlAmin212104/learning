@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_log_interaction_wizard_form" model="ir.ui.view">
+        <field name="name">contact.log.interaction.wizard.form</field>
+        <field name="model">contact.log.interaction.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Log Contact Interaction">
+                <group>
+                    <group>
+                        <field name="partner_id"/>
+                        <field name="name" placeholder="e.g. Quarterly check-in call"/>
+                    </group>
+                    <group>
+                        <field name="channel"/>
+                        <field name="outcome"/>
+                        <field name="next_followup_date"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="summary" placeholder="Key discussion points, client feedback, next steps..."/>
+                </group>
+                <footer>
+                    <button string="Save Interaction"
+                            name="action_save_interaction"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_log_interaction_wizard" model="ir.actions.act_window">
+        <field name="name">Log Interaction</field>
+        <field name="res_model">contact.log.interaction.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

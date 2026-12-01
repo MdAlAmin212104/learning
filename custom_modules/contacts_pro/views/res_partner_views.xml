@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Enhanced Partner Form View -->
+    <record id="view_partner_form_contacts_pro" model="ir.ui.view">
+        <field name="name">res.partner.form.contacts.pro</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="action_open_log_interaction"
+                            string="Log Interaction"
+                            type="object"
+                            class="btn-primary"/>
+                    <button name="action_mark_vip"
+                            string="Mark VIP"
+                            type="object"
+                            invisible="contact_tier == 'vip'"/>
+                    <button name="action_set_active"
+                            string="Set Active"
+                            type="object"
+                            invisible="lifecycle_stage == 'active'"/>
+                    <button name="action_set_inactive"
+                            string="Set Inactive"
+                            type="object"
+                            invisible="lifecycle_stage == 'inactive'"/>
+                    <field name="lifecycle_stage" widget="statusbar" statusbar_visible="new,active,inactive"/>
+                </header>
+            </xpath>
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_interactions"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-comments">
+                    <field name="interaction_count" widget="statinfo" string="Interactions"/>
+                </button>
+            </xpath>
+
+            <xpath expr="//widget[@name='web_ribbon']" position="after">
+                <widget name="web_ribbon" title="VIP" bg_color="text-bg-warning" invisible="contact_tier != 'vip'"/>
+            </xpath>
+
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="contact_code"/>
+                <field name="contact_type"/>
+                <field name="contact_tier"/>
+                <field name="profile_completeness" widget="progressbar"/>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page string="CRM &amp; Social Profile" name="crm_social_profile">
+                    <group>
+                        <group string="Segmentation &amp; Key Dates">
+                            <field name="lead_source"/>
+                            <field name="birthday"/>
+                            <field name="last_contacted_date"/>
+                        </group>
+                        <group string="Social Links">
+                            <field name="linkedin_url" widget="url" placeholder="https://linkedin.com/in/..."/>
+                            <field name="twitter_url" widget="url" placeholder="https://x.com/..."/>
+                            <field name="facebook_url" widget="url" placeholder="https://facebook.com/..."/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Interaction Log" name="interaction_log">
+                    <field name="interaction_ids">
+                        <list editable="bottom">
+                            <field name="interaction_date"/>
+                            <field name="name"/>
+                            <field name="channel"/>
+                            <field name="outcome" widget="badge"
+                                   decoration-success="outcome == 'positive'"
+                                   decoration-info="outcome == 'neutral'"
+                                   decoration-warning="outcome == 'follow_up'"
+                                   decoration-danger="outcome == 'issue'"/>
+                            <field name="next_followup_date"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Enhanced Partner List View with Toggleable Columns -->
+    <record id="view_partner_tree_contacts_pro" model="ir.ui.view">
+        <field name="name">res.partner.list.contacts.pro</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='email']" position="before">
+                <field name="contact_code" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="contact_type" optional="show"/>
+                <field name="contact_tier" widget="badge" optional="show"
+                       decoration-warning="contact_tier == 'vip'"
+                       decoration-info="contact_tier == 'gold'"/>
+                <field name="lifecycle_stage" widget="badge" optional="show"
+                       decoration-info="lifecycle_stage == 'new'"
+                       decoration-success="lifecycle_stage == 'active'"
+                       decoration-muted="lifecycle_stage == 'inactive'"
+                       decoration-danger="lifecycle_stage == 'blacklisted'"/>
+                <field name="profile_completeness" widget="progressbar" optional="show"/>
+                <field name="last_contacted_date" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Enhanced Partner Search View -->
+    <record id="view_res_partner_filter_contacts_pro" model="ir.ui.view">
+        <field name="name">res.partner.select.contacts.pro</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='email']" position="after">
+                <field name="contact_code"/>
+            </xpath>
+            <xpath expr="//filter[@name='inactive']" position="before">
+                <filter name="filter_vip" string="VIP &amp; Gold" domain="[('contact_tier', 'in', ('vip', 'gold'))]"/>
+                <filter name="filter_customers" string="Customers" domain="[('contact_type', '=', 'customer')]"/>
+                <filter name="filter_vendors" string="Vendors" domain="[('contact_type', '=', 'vendor')]"/>
+                <filter name="filter_active_stage" string="Active Stage" domain="[('lifecycle_stage', '=', 'active')]"/>
+                <filter name="filter_followup_needed" string="Needs Follow-up" domain="[('interaction_ids.outcome', '=', 'follow_up')]"/>
+                <separator/>
+            </xpath>
+            <xpath expr="//filter[@name='group_country']" position="after">
+                <filter name="group_contact_type" string="Contact Type" domain="[]" context="{'group_by': 'contact_type'}"/>
+                <filter name="group_contact_tier" string="Tier" domain="[]" context="{'group_by': 'contact_tier'}"/>
+                <filter name="group_lifecycle_stage" string="Lifecycle Stage" domain="[]" context="{'group_by': 'lifecycle_stage'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- VIP & Key Accounts Window Action -->
+    <record id="action_contacts_pro_vip" model="ir.actions.act_window">
+        <field name="name">VIP &amp; Key Accounts</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('contact_tier', 'in', ('vip', 'gold'))]</field>
+        <field name="context">{'default_contact_tier': 'vip'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No VIP or Gold contacts yet</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="contacts_pro.ContactsDashboard">
+        <div class="o_contacts_dashboard h-100 overflow-auto">
+            <!-- Header Hero Bar -->
+            <div class="o_cd_header">
+                <div class="o_cd_title_group">
+                    <div class="o_cd_brand_icon">
+                        <i class="fa fa-address-book"/>
+                    </div>
+                    <div>
+                        <h1 class="o_cd_title">Contacts Executive Dashboard</h1>
+                        <p class="o_cd_subtitle">Directory segmentation, VIP accounts, profile quality, and interaction activity</p>
+                    </div>
+                </div>
+                <div class="o_cd_actions">
+                    <div class="o_cd_type_filter">
+                        <label for="cd_type_select" class="o_cd_filter_label">Contact Type</label>
+                        <select id="cd_type_select" class="form-select form-select-sm" t-on-change="this.onTypeChange">
+                            <option value="" t-att-selected="this.state.selectedType === ''">All Types</option>
+                            <option value="customer" t-att-selected="this.state.selectedType === 'customer'">Customer</option>
+                            <option value="vendor" t-att-selected="this.state.selectedType === 'vendor'">Vendor</option>
+                            <option value="partner" t-att-selected="this.state.selectedType === 'partner'">Partner</option>
+                            <option value="lead" t-att-selected="this.state.selectedType === 'lead'">Prospect / Lead</option>
+                            <option value="other" t-att-selected="this.state.selectedType === 'other'">Other</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-sm o_cd_btn" t-on-click="this.createContact">
+                        <i class="fa fa-plus me-1"/> New Contact
+                    </button>
+                    <button type="button" class="btn btn-outline-primary btn-sm o_cd_btn" t-on-click="this.openLogInteraction">
+                        <i class="fa fa-comments me-1"/> Log Interaction
+                    </button>
+                    <button type="button" class="btn btn-light btn-sm o_cd_btn" t-on-click="this.refreshData" title="Refresh Dashboard">
+                        <i class="fa fa-refresh" t-att-class="{ 'fa-spin': this.state.loading }"/>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <t t-if="this.state.loading and !this.state.data">
+                <div class="o_cd_loading">
+                    <i class="fa fa-spinner fa-spin fa-2x text-primary mb-2"/>
+                    <div class="text-muted">Loading contacts analytics...</div>
+                </div>
+            </t>
+
+            <t t-if="this.state.data">
+                <!-- 6 Interactive KPI Cards -->
+                <div class="o_cd_kpi_grid">
+                    <div class="o_cd_kpi_card o_cd_clickable" t-on-click="() => this.openContacts()">
+                        <div class="o_cd_kpi_top">
+                            <span class="o_cd_kpi_label">Total Contacts</span>
+                            <span class="o_cd_icon_badge o_cd_bg_indigo">
+                                <i class="fa fa-address-book"/>
+                            </span>
+                        </div>
+                        <div class="o_cd_kpi_value" t-out="this.state.data.kpis.total_contacts"/>
+                        <div class="o_cd_kpi_footer">
+                            <span class="o_cd_pill o_cd_pill_indigo">
+                                <t t-out="this.state.data.kpis.companies_count"/> Companies · <t t-out="this.state.data.kpis.individuals_count"/> People
+                            </span>
+                            <span class="o_cd_kpi_hint">Directory <i class="fa fa-angle-right"/></span>
+                        </div>
+                    </div>
+
+                    <div class="o_cd_kpi_card o_cd_clickable" t-on-click="() => this.openContacts([['contact_tier', 'in', ['vip', 'gold']]])">
+                        <div class="o_cd_kpi_top">
+                            <span class="o_cd_kpi_label">VIP &amp; Gold Accounts</span>
+                            <span class="o_cd_icon_badge o_cd_bg_amber">
+                                <i class="fa fa-star"/>
+                            </span>
+                        </div>
+                        <div class="o_cd_kpi_value" t-out="this.state.data.kpis.vip_count"/>
+                        <div class="o_cd_kpi_footer">
+                            <span class="o_cd_pill o_cd_pill_amber">Key Accounts</span>
+                            <span class="o_cd_kpi_hint">View VIP <i class="fa fa-angle-right"/></span>
+                        </div>
+                    </div>
+
+                    <div class="o_cd_kpi_card o_cd_clickable" t-on-click="() => this.openContacts([['lifecycle_stage', '=', 'active']])">
+                        <div class="o_cd_kpi_top">
+                            <span class="o_cd_kpi_label">Active Contacts</span>
+                            <span class="o_cd_icon_badge o_cd_bg_emerald">
+                                <i class="fa fa-check-circle"/>
+                            </span>
+                        </div>
+                        <div class="o_cd_kpi_value" t-out="this.state.data.kpis.active_count"/>
+                        <div class="o_cd_kpi_footer">
+                            <span class="o_cd_pill o_cd_pill_emerald">
+                                <t t-out="this.state.data.lifecycle.active_rate"/>% Active Rate
+                            </span>
+                            <span class="o_cd_kpi_hint">Active <i class="fa fa-angle-right"/></span>
+                        </div>
+                    </div>
+
+                    <div class="o_cd_kpi_card o_cd_clickable" t-on-click="() => this.openInteractions()">
+                        <div class="o_cd_kpi_top">
+                            <span class="o_cd_kpi_label">Total Interactions</span>
+                            <span class="o_cd_icon_badge o_cd_bg_sky">
+                                <i class="fa fa-comments"/>
+                            </span>
+                        </div>
+                        <div class="o_cd_kpi_value" t-out="this.state.data.kpis.total_interactions"/>
+                        <div class="o_cd_kpi_footer">
+                            <span class="o_cd_pill o_cd_pill_sky">Calls, Emails, Meetings</span>
+                            <span class="o_cd_kpi_hint">Logs <i class="fa fa-angle-right"/></span>
+                        </div>
+                    </div>
+
+                    <div class="o_cd_kpi_card o_cd_clickable" t-on-click="() => this.openInteractions('follow_up')">
+                        <div class="o_cd_kpi_top">
+                            <span class="o_cd_kpi_label">Follow-ups Needed</span>
+                            <span class="o_cd_icon_badge o_cd_bg_rose">
+                                <i class="fa fa-bell"/>
+                            </span>
+                        </div>
+                        <div class="o_cd_kpi_value" t-out="this.state.data.kpis.followup_count"/>
+                        <div class="o_cd_kpi_footer">
+                            <span class="o_cd_pill o_cd_pill_rose">Action Required</span>
+                            <span class="o_cd_kpi_hint">Pending <i class="fa fa-angle-right"/></span>
+                        </div>
+                    </div>
+
+                    <div class="o_cd_kpi_card o_cd_clickable" t-on-click="() => this.openContacts()">
+                        <div class="o_cd_kpi_top">
+                            <span class="o_cd_kpi_label">Avg Profile Score</span>
+                            <span class="o_cd_icon_badge o_cd_bg_violet">
+                                <i class="fa fa-sliders"/>
+                            </span>
+                        </div>
+                        <div class="o_cd_kpi_value">
+                            <t t-out="this.state.data.kpis.avg_completeness"/>%
+                        </div>
+                        <div class="o_cd_kpi_footer">
+                            <span class="o_cd_pill o_cd_pill_violet">Data Completeness</span>
+                            <span class="o_cd_kpi_hint">Inspect <i class="fa fa-angle-right"/></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lifecycle Pipeline Strip -->
+                <div class="o_cd_card o_cd_pipeline_card">
+                    <div class="o_cd_card_header">
+                        <div>
+                            <h2 class="o_cd_card_title">Contact Lifecycle Pipeline</h2>
+                            <span class="o_cd_card_desc">Monitor contact health from onboarding to active engagement</span>
+                        </div>
+                        <div class="o_cd_rate_box">
+                            <span class="o_cd_rate_label">
+                                Active Ratio: <strong t-out="this.state.data.lifecycle.active_rate"/>%
+                            </span>
+                            <div class="o_cd_progress_track o_cd_progress_sm">
+                                <div class="o_cd_progress_fill o_cd_bar_emerald"
+                                     t-attf-style="width: {{this.state.data.lifecycle.active_rate}}%;"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="o_cd_pipeline_grid">
+                        <div class="o_cd_pipe_tile o_cd_pipe_info o_cd_clickable" t-on-click="() => this.openContacts([['lifecycle_stage', '=', 'new']])">
+                            <div class="o_cd_pipe_count" t-out="this.state.data.lifecycle.new"/>
+                            <div class="o_cd_pipe_label">New</div>
+                        </div>
+                        <div class="o_cd_pipe_tile o_cd_pipe_success o_cd_clickable" t-on-click="() => this.openContacts([['lifecycle_stage', '=', 'active']])">
+                            <div class="o_cd_pipe_count" t-out="this.state.data.lifecycle.active"/>
+                            <div class="o_cd_pipe_label">Active</div>
+                        </div>
+                        <div class="o_cd_pipe_tile o_cd_pipe_warning o_cd_clickable" t-on-click="() => this.openContacts([['lifecycle_stage', '=', 'inactive']])">
+                            <div class="o_cd_pipe_count" t-out="this.state.data.lifecycle.inactive"/>
+                            <div class="o_cd_pipe_label">Inactive</div>
+                        </div>
+                        <div class="o_cd_pipe_tile o_cd_pipe_danger o_cd_clickable" t-on-click="() => this.openContacts([['lifecycle_stage', '=', 'blacklisted']])">
+                            <div class="o_cd_pipe_count" t-out="this.state.data.lifecycle.blacklisted"/>
+                            <div class="o_cd_pipe_label">Blacklisted</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2-Column Analytics Row -->
+                <div class="o_cd_analytics_grid">
+                    <!-- Left: Top Countries -->
+                    <div class="o_cd_card">
+                        <div class="o_cd_card_header">
+                            <div>
+                                <h2 class="o_cd_card_title">Top Countries</h2>
+                                <span class="o_cd_card_desc">Geographic footprint of your contacts</span>
+                            </div>
+                            <button type="button" class="btn btn-link btn-sm p-0" t-on-click="() => this.openContacts()">
+                                View All
+                            </button>
+                        </div>
+                        <t t-if="!this.state.data.top_countries.length">
+                            <div class="o_cd_empty">No country information recorded yet.</div>
+                        </t>
+                        <div t-else="" class="o_cd_country_list">
+                            <t t-foreach="this.state.data.top_countries" t-as="cnt" t-key="cnt.id">
+                                <div class="o_cd_country_item o_cd_clickable" t-on-click="() => this.openContacts([['country_id', '=', cnt.id]])">
+                                    <div class="o_cd_country_top">
+                                        <span class="o_cd_country_name" t-out="cnt.name"/>
+                                        <span class="o_cd_country_stats">
+                                            <strong t-out="cnt.count"/> (<t t-out="cnt.percent"/>%)
+                                        </span>
+                                    </div>
+                                    <div class="o_cd_progress_track">
+                                        <div class="o_cd_progress_fill o_cd_bar_indigo"
+                                             t-attf-style="width: {{cnt.percent}}%;"/>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Right: Type & Tier Distribution -->
+                    <div class="o_cd_card">
+                        <div class="o_cd_card_header">
+                            <div>
+                                <h2 class="o_cd_card_title">Segmentation &amp; Tiers</h2>
+                                <span class="o_cd_card_desc">Breakdown by contact relationship and priority tier</span>
+                            </div>
+                        </div>
+
+                        <div class="o_cd_sub_heading">Contact Types</div>
+                        <div class="o_cd_segmented_bar">
+                            <t t-foreach="this.state.data.type_breakdown" t-as="tp" t-key="tp.key">
+                                <div t-if="tp.percent > 0"
+                                     t-attf-class="o_cd_seg {{tp.color_class}}"
+                                     t-attf-style="width: {{tp.percent}}%;"
+                                     t-att-title="tp.label + ': ' + tp.count + ' (' + tp.percent + '%)'"/>
+                            </t>
+                        </div>
+                        <div class="o_cd_breakdown_list">
+                            <t t-foreach="this.state.data.type_breakdown" t-as="tp" t-key="tp.key">
+                                <div class="o_cd_breakdown_row o_cd_clickable" t-on-click="() => this.openContacts([['contact_type', '=', tp.key]])">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span t-attf-class="o_cd_dot {{tp.color_class}}"/>
+                                        <span t-out="tp.label"/>
+                                    </div>
+                                    <div>
+                                        <strong t-out="tp.count"/>
+                                        <span class="text-muted ms-1">(<t t-out="tp.percent"/>%)</span>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+
+                        <div class="o_cd_sub_heading mt-3">Priority Tiers</div>
+                        <div class="o_cd_tier_grid">
+                            <t t-foreach="this.state.data.tier_breakdown" t-as="tr" t-key="tr.key">
+                                <div t-attf-class="o_cd_tier_pill {{tr.color_class}} o_cd_clickable" t-on-click="() => this.openContacts([['contact_tier', '=', tr.key]])">
+                                    <div class="o_cd_tier_label" t-out="tr.label"/>
+                                    <div class="o_cd_tier_val">
+                                        <span t-out="tr.count"/>
+                                        <small class="ms-1">(<t t-out="tr.percent"/>%)</small>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2-Column Recent Activity Row -->
+                <div class="o_cd_tables_grid">
+                    <!-- Recent Contacts -->
+                    <div class="o_cd_card">
+                        <div class="o_cd_card_header">
+                            <div>
+                                <h2 class="o_cd_card_title">Recent Contacts</h2>
+                                <span class="o_cd_card_desc">Latest contacts with tier and profile score</span>
+                            </div>
+                            <button type="button" class="btn btn-link btn-sm p-0" t-on-click="() => this.openContacts()">
+                                All Contacts
+                            </button>
+                        </div>
+                        <t t-if="!this.state.data.recent_contacts.length">
+                            <div class="o_cd_empty">No contacts found.</div>
+                        </t>
+                        <div t-else="" class="table-responsive">
+                            <table class="table table-hover align-middle mb-0 o_cd_table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Country</th>
+                                        <th>Tier</th>
+                                        <th>Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="this.state.data.recent_contacts" t-as="c" t-key="c.id">
+                                        <tr class="o_cd_clickable" t-on-click="() => this.openRecord('res.partner', c.id)">
+                                            <td class="fw-semibold" t-out="c.contact_code"/>
+                                            <td>
+                                                <div class="fw-semibold" t-out="c.name"/>
+                                                <small class="text-muted" t-out="c.email"/>
+                                            </td>
+                                            <td t-out="c.country_name"/>
+                                            <td>
+                                                <span t-attf-class="o_cd_badge o_cd_badge_{{c.contact_tier}}" t-out="c.tier_label"/>
+                                            </td>
+                                            <td style="min-width: 90px;">
+                                                <div class="small fw-semibold mb-1"><t t-out="c.profile_completeness"/>%</div>
+                                                <div class="o_cd_progress_track o_cd_progress_sm">
+                                                    <div class="o_cd_progress_fill o_cd_bar_emerald"
+                                                         t-attf-style="width: {{c.profile_completeness}}%;"/>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Recent Interactions -->
+                    <div class="o_cd_card">
+                        <div class="o_cd_card_header">
+                            <div>
+                                <h2 class="o_cd_card_title">Recent Interactions</h2>
+                                <span class="o_cd_card_desc">Latest logged calls, emails, and meetings</span>
+                            </div>
+                            <button type="button" class="btn btn-link btn-sm p-0" t-on-click="() => this.openInteractions()">
+                                All Logs
+                            </button>
+                        </div>
+                        <t t-if="!this.state.data.recent_interactions.length">
+                            <div class="o_cd_empty">No interactions logged yet. Use "+ Log Interaction" to add one.</div>
+                        </t>
+                        <div t-else="" class="table-responsive">
+                            <table class="table table-hover align-middle mb-0 o_cd_table">
+                                <thead>
+                                    <tr>
+                                        <th>Subject</th>
+                                        <th>Contact</th>
+                                        <th>Channel</th>
+                                        <th>Date</th>
+                                        <th>Outcome</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="this.state.data.recent_interactions" t-as="it" t-key="it.id">
+                                        <tr class="o_cd_clickable" t-on-click="() => this.openRecord('contact.interaction', it.id)">
+                                            <td class="fw-semibold" t-out="it.name"/>
+                                            <td t-out="it.partner_name"/>
+                                            <td t-out="it.channel_label"/>
+                                            <td class="text-muted small" t-out="it.interaction_date"/>
+                                            <td>
+                                                <span t-attf-class="o_cd_badge o_cd_badge_{{it.outcome}}" t-out="it.outcome_label"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>
